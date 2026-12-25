@@ -7,7 +7,7 @@ import { PricingSections } from "../components/PricingSections";
 export const metadata: Metadata = {
   title: "Career Services Pricing | Solvrex",
   description:
-    "Transparent Solvrex career services pricing — Essential, Professional, and Premium plans for managed applications, resume tailoring, LinkedIn, and interview prep.",
+    "Transparent Solvrex career services pricing — Silver, Gold, and Platinum plans for managed applications, resume tailoring, LinkedIn, and interview prep.",
   alternates: {
     canonical: "/pricing",
   },
@@ -18,7 +18,7 @@ const serviceJsonLd = {
   "@type": "Service",
   name: "Solvrex Career Services",
   description:
-    "Managed job applications, resume tailoring, LinkedIn optimization, and interview preparation across Essential, Professional, and Premium plans.",
+    "Managed job applications, resume tailoring, LinkedIn optimization, and interview preparation across Silver, Gold, and Platinum plans.",
   provider: {
     "@type": "Organization",
     name: "Solvrex",
@@ -124,10 +124,10 @@ export default function PricingPage() {
           {pricingPlans.map((plan) => (
             <PricingCardMotion key={plan.id} featured={plan.featured}>
               <article
-                className={`flex h-full flex-col rounded-2xl border p-6 sm:rounded-3xl sm:p-8 ${
+                className={`flex h-full flex-col rounded-2xl border p-6 transition-colors duration-300 sm:rounded-3xl sm:p-8 ${
                   plan.featured
-                    ? "border-[#007cf7]/65 bg-surface shadow-[0_0_32px_rgba(0,124,247,0.12)]"
-                    : "border-border bg-surface"
+                    ? "border-[#007cf7]/65 bg-surface group-hover:border-[#007cf7]"
+                    : "border-border bg-surface group-hover:border-[#007cf7]/55"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">

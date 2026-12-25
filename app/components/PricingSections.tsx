@@ -1,4 +1,5 @@
- "use client";
+
+"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -238,17 +239,28 @@ export function PricingSections() {
   const faqRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
+    faqRefs.current.length = faqs.length;
+  }, []);
+
+  useEffect(() => {
     const id = requestAnimationFrame(() => setFaqMounted(true));
     return () => cancelAnimationFrame(id);
   }, []);
 
   useEffect(() => {
     if (!activeRow) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") setActiveRow(null);
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [activeRow]);
 
   function handleFaqKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -258,12 +270,14 @@ export function PricingSections() {
         selectedFaqIndex < 0 ? 0 : Math.min(faqs.length - 1, selectedFaqIndex + 1);
       setSelectedFaqIndex(next);
       faqRefs.current[next]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      faqRefs.current[next]?.focus({ preventScroll: true });
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       const prev =
         selectedFaqIndex < 0 ? faqs.length - 1 : Math.max(0, selectedFaqIndex - 1);
       setSelectedFaqIndex(prev);
       faqRefs.current[prev]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      faqRefs.current[prev]?.focus({ preventScroll: true });
     }
   }
 
@@ -438,7 +452,7 @@ export function PricingSections() {
             href="/contact?scope=business-it"
             className="mt-6 inline-flex h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-6 text-sm font-medium text-foreground transition-colors hover:border-[#007cf7]/60 hover:bg-surface-subtle"
           >
-            Request a quote -&gt;
+            Request a quote →
           </Link>
         </div>
       </section>
@@ -474,8 +488,10 @@ export function PricingSections() {
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  onMouseEnter={() => setSelectedFaqIndex(index)}
-                  onClick={() => setSelectedFaqIndex(index)}
+                  onClick={() => {
+                    setSelectedFaqIndex(index);
+                    faqRefs.current[index]?.focus();
+                  }}
                   style={{
                     transitionDelay: faqMounted ? "0ms" : `${index * 0.05}s`,
                   }}
@@ -499,9 +515,9 @@ export function PricingSections() {
                     {faq.code}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-foreground sm:text-base">
+                    <div className="text-sm font-semibold text-foreground sm:text-base">
                       {faq.question}
-                    </h3>
+                    </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">
                       {faq.answer}
                     </p>
@@ -519,10 +535,10 @@ export function PricingSections() {
       <section aria-labelledby="policy-heading">
         <HoloRowCard className="rounded-3xl">
           <div
-            onMouseEnter={() => setPolicyExpanded(true)}
             onClick={() => setPolicyExpanded((prev) => !prev)}
             role="button"
             tabIndex={0}
+            aria-expanded={policyExpanded}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -565,7 +581,7 @@ export function PricingSections() {
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#007cf7] text-white">
                     ↓
                   </span>
-                  Hover over this card to view full policy &amp; agreement
+                  Click to view full policy &amp; agreement
                 </div>
               </div>
             ) : (
