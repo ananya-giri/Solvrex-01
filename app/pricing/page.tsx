@@ -1,8 +1,9 @@
- import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from "next";
 import { PageHero } from "../components/PageHero";
 import { PricingCardMotion } from "../components/PricingCardMotion";
+import { PricingElectricCard } from "../components/PricingElectricCard";
 import { PricingSections } from "../components/PricingSections";
+import { StarBorderButton } from "../components/StarBorderButton";
 
 export const metadata: Metadata = {
   title: "Career Services Pricing | Solvrex",
@@ -123,62 +124,53 @@ export default function PricingPage() {
         <div className="grid gap-5 sm:gap-8 md:grid-cols-3">
           {pricingPlans.map((plan) => (
             <PricingCardMotion key={plan.id} featured={plan.featured}>
-              <article
-                className={`flex h-full flex-col rounded-2xl border p-6 transition-colors duration-300 sm:rounded-3xl sm:p-8 ${
-                  plan.featured
-                    ? "border-[#007cf7]/65 bg-surface group-hover:border-[#007cf7]"
-                    : "border-border bg-surface group-hover:border-[#007cf7]/55"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                    {plan.name}
-                  </h2>
-                  {plan.badge && (
-                    <span className="rounded-full bg-[#007cf7]/15 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-accent-text">
-                      {plan.badge}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  {plan.description}
-                </p>
-
-                <div className="mt-6 space-y-3 border-t border-border pt-5">
-                  {plan.cycles.map((cycle) => (
-                    <div
-                      key={cycle.label}
-                      className="flex items-center justify-between text-sm"
-                    >
-                      <span className="text-muted">{cycle.label}</span>
-                      <span className="font-semibold text-foreground">
-                        {cycle.price}
+              <PricingElectricCard featured={plan.featured}>
+                <article className="flex h-full flex-col p-6 sm:p-8">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                      {plan.name}
+                    </h2>
+                    {plan.badge && (
+                      <span className="rounded-full bg-[#007cf7]/15 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-accent-text">
+                        {plan.badge}
                       </span>
-                    </div>
-                  ))}
-                </div>
+                    )}
+                  </div>
 
-                <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-6 text-sm text-foreground">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">
+                    {plan.description}
+                  </p>
 
-                <Link
-                  href={plan.ctaHref}
-                  className={`mt-8 inline-flex h-11 w-full items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                    plan.featured
-                      ? "bg-accent text-white hover:bg-accent-hover"
-                      : "border border-border-strong bg-surface-subtle text-foreground hover:bg-background"
-                  }`}
-                >
-                  {plan.ctaLabel}
-                </Link>
-              </article>
+                  <div className="mt-6 space-y-3 border-t border-border pt-5">
+                    {plan.cycles.map((cycle) => (
+                      <div
+                        key={cycle.label}
+                        className="flex items-center justify-between text-sm"
+                      >
+                        <span className="text-muted">{cycle.label}</span>
+                        <span className="font-semibold text-foreground">
+                          {cycle.price}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-6 text-sm text-foreground">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2.5">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8">
+                    <StarBorderButton href={plan.ctaHref} fullWidth>
+                      {plan.ctaLabel}
+                    </StarBorderButton>
+                  </div>
+                </article>
+              </PricingElectricCard>
             </PricingCardMotion>
           ))}
         </div>

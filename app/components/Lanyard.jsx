@@ -14,8 +14,8 @@ const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 240;
-const ITERATIONS = 2;
+const MAX_STEP = 1 / 480;
+const ITERATIONS = 3;
 const SAMPLES = 36;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
@@ -704,7 +704,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
-  sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
+  sim.calm = energy < 0.08 ? sim.calm + dt : 0;
 };
 
 /**
@@ -916,6 +916,7 @@ const Lanyard = ({
     let hovering = false;
     let press = null;
     let imageToken = 0;
+    let activeSince = 0;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const paintFaces = () => {
@@ -1048,7 +1049,7 @@ const Lanyard = ({
       canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
-      start();
+      if (sim.grab || sim.calm === 0) start();
     };
 
     const points = Array.from({ length: SAMPLES }, () => new THREE.Vector3());
@@ -1179,14 +1180,24 @@ const Lanyard = ({
         sim.grab = null;
         placeHanging(sim, layout, false);
       }
+      const resting =
+        !sim.grab &&
+        current.breeze === 0 &&
+        (sim.calm > 0.35 || time - activeSince > 5);
+      if (resting) {
+        sim.body.velocity.set(0, 0, 0);
+        sim.body.angular.set(0, 0, 0);
+        for (let i = 1; i < JOINTS; i++) sim.velocities[i].set(0, 0, 0);
+      }
       render();
-      const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
       if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
     const start = () => {
-      if (raf || !visible || !alive || isMenuOpen()) return;
+      if (!visible || !alive || isMenuOpen()) return;
       sim.calm = 0;
+      activeSince = time;
+      if (raf) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };

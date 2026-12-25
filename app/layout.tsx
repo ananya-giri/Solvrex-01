@@ -1,9 +1,11 @@
- import type { Metadata } from "next";
+import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 import StaggeredMenu from "./components/StaggeredMenu";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
+import { SiteGlowCursor } from "./components/SiteGlowCursor";
 import { menuItems, socialItems } from "./lib/site";
 import "./globals.css";
 
@@ -32,7 +34,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <Script
+          id="theme-init"
+          src="/theme-init.js"
+          strategy="beforeInteractive"
+        />
         <ThemeProvider>
+          <SiteGlowCursor />
           <StaggeredMenu
             position="right"
             items={menuItems}

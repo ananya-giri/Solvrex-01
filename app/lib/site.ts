@@ -51,8 +51,9 @@
 
 export const socialItems = [
   { label: "Twitter", link: "#" },
-  { label: "GitHub", link: "#" },
+  { label: "Instagram", link: "#" },
   { label: "LinkedIn", link: "#" },
+  { label: "Facebook", link: "#" },
 ];
 
 export interface NavPreviewItem {
@@ -138,6 +139,13 @@ export const navPreviews: Record<string, NavPreviewConfig> = {
     subtext: "Guides and practical reading across technology, business and careers.",
     items: [
       {
+        title: "Blogs",
+        description:
+          "Notes, insights and updates across technology, business and career growth.",
+        href: "/blogs",
+        meta: "NEW",
+      },
+      {
         title: "Resume tailoring framework",
         description:
           "A practical framework for adapting your resume to specific job descriptions without rewriting it from scratch every time.",
@@ -150,13 +158,6 @@ export const navPreviews: Record<string, NavPreviewConfig> = {
           "Learn how recruiters discover candidates and how to improve profile visibility, credibility, and response rates.",
         href: "/resources#linkedin-visibility",
         meta: "6 MIN READ",
-      },
-      {
-        title: "Networking & referral outreach",
-        description:
-          "Practical approaches for networking and requesting referrals professionally.",
-        href: "/resources#networking-referrals",
-        meta: "5 MIN READ",
       },
     ],
     highlightLabel: "Latest",
@@ -492,5 +493,32 @@ export const values = [
   {
     title: "[Value 3]",
     description: "[Add description for value 3.]",
+  },
+];
+
+export const blogPosts = [
+  {
+    slug: "post-1",
+    category: "[Category]",
+    date: "[Date]",
+    readTime: "[X min read]",
+    title: "[Blog Post Title 1]",
+    excerpt: "[Add a short summary of this post.]",
+  },
+  {
+    slug: "post-2",
+    category: "[Category]",
+    date: "[Date]",
+    readTime: "[X min read]",
+    title: "[Blog Post Title 2]",
+    excerpt: "[Add a short summary of this post.]",
+  },
+  {
+    slug: "post-3",
+    category: "[Category]",
+    date: "[Date]",
+    readTime: "[X min read]",
+    title: "[Blog Post Title 3]",
+    excerpt: "[Add a short summary of this post.]",
   },
 ];

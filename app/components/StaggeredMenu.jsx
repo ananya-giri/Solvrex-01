@@ -201,7 +201,12 @@ export const StaggeredMenu = ({
       href: it.link
     }));
 
-  const matchedTopIndex = topBarItems.findIndex(it => it.href === pathname);
+  const matchedTopIndex = topBarItems.findIndex(it => {
+    if (it.href === '/') return pathname === '/';
+    if (pathname === it.href || pathname.startsWith(`${it.href}/`)) return true;
+    if (it.href === '/resources' && (pathname === '/blogs' || pathname.startsWith('/blogs/'))) return true;
+    return false;
+  });
   const activeTopIndex =
     optimistic && optimistic.from === pathname
       ? optimistic.index
@@ -631,9 +636,6 @@ export const StaggeredMenu = ({
             )}
           </button>
           <div className="sm-swap-slot">
-            <Link href="/contact" className="sm-inline-cta" onClick={closeMenu}>
-              Start a Project
-            </Link>
             <button
               ref={toggleBtnRef}
               className="sm-toggle"
@@ -727,9 +729,6 @@ export const StaggeredMenu = ({
                       onClick={closeMenu}
                     >
                       <span className="sm-panel-itemLabel">{it.label}</span>
-                      {it.description && (
-                        <span className="sm-panel-itemDesc">{it.description}</span>
-                      )}
                     </Link>
                   ) : (
                     <a

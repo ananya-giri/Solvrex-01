@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { HeroFluxBg } from "./components/HeroFluxBg";
-import { HeroMetallicLogo } from "./components/HeroMetallicLogo";
 import { HowWeWork } from "./components/HowWeWork";
 import { FaqAccordion } from "./components/FaqAccordion";
+import { StarBorderButton } from "./components/StarBorderButton";
 import { capabilities, faqs } from "./lib/site";
 
 export default function Home() {
@@ -19,8 +19,8 @@ export default function Home() {
         <div aria-hidden="true" className="hidden h-24 sm:block" />
 
         {/* Hero Content */}
-        <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pb-12 pt-24 sm:gap-8 sm:px-6 sm:pb-0 sm:pt-0 lg:grid-cols-12 lg:gap-10">
-          <div className="max-w-xl sm:max-w-2xl lg:col-span-7">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-6xl px-5 pb-12 pt-24 sm:px-6 sm:pb-0 sm:pt-0">
+          <div className="max-w-xl sm:max-w-2xl">
             <h1 className="text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[4rem] sm:leading-[1.04]">
               Let’s build the future together
             </h1>
@@ -29,15 +29,12 @@ export default function Home() {
             </p>
 
             <div className="pointer-events-auto mt-7 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:flex-row sm:items-center sm:gap-3.5">
-              <Link
-                href="/contact"
-                className="inline-flex h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-foreground px-3 text-[0.8rem] font-medium text-background transition-opacity hover:opacity-90 sm:h-12 sm:w-auto sm:gap-1.5 sm:rounded-full sm:px-7 sm:text-sm"
-              >
+              <StarBorderButton href="/contact" fullWidth className="sm:w-auto">
                 Book Consultation
                 <span aria-hidden="true" className="text-base leading-none">
                   ›
                 </span>
-              </Link>
+              </StarBorderButton>
               <Link
                 href="/about"
                 className="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-xl border border-border-strong bg-surface-subtle px-3 text-[0.8rem] font-medium text-foreground backdrop-blur-md transition-colors hover:bg-surface sm:h-12 sm:w-auto sm:rounded-full sm:px-7 sm:text-sm"
@@ -45,10 +42,6 @@ export default function Home() {
                 Know more about us
               </Link>
             </div>
-          </div>
-
-          <div className="order-first flex items-center justify-center lg:order-none lg:col-span-5 lg:justify-end">
-            <HeroMetallicLogo />
           </div>
         </div>
       </section>

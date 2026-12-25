@@ -22,14 +22,6 @@ export default function AboutPage() {
       <div className="absolute inset-0 z-10">
         <AboutLanyard />
       </div>
-
-      {/* Subtle bottom hint */}
-      <div className="pointer-events-none relative z-20 px-5 pb-8 text-center sm:pb-10">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Drag, throw, or click the badge to flip
-        </p>
-      </div>
     </section>
   );
 }

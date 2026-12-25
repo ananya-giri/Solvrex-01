@@ -100,9 +100,9 @@
 }
 
 @media (min-width: 769px) {
-  .staggered-menu-wrapper[data-scrolled] .sm-theme-toggle,
-  .staggered-menu-wrapper[data-open] .sm-theme-toggle {
-    transform: translate3d(56px, 0, 0);
+  .staggered-menu-wrapper[data-scrolled] .sm-swap-slot,
+  .staggered-menu-wrapper[data-open] .sm-swap-slot {
+    min-width: 82px;
   }
 }
 
@@ -225,8 +225,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  min-width: 118px;
+  min-width: 0;
   pointer-events: none;
+  transition: min-width 0.25s ease;
 }
 
 .sm-inline-cta {

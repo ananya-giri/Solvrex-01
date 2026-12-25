@@ -295,8 +295,8 @@ export function PricingSections() {
           <p className="text-xs text-muted">Click any row to inspect details</p>
         </div>
 
-        <div className="mt-6 overflow-x-auto pb-2">
-          <div className="min-w-[680px] space-y-2.5">
+        <div className="mt-6 overflow-x-auto pb-2 md:overflow-x-visible">
+          <div className="min-w-[640px] space-y-2.5 md:min-w-0">
             {/* Header */}
             <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center rounded-2xl border border-border/70 bg-surface/60 px-6 py-4 text-xs uppercase tracking-wider text-muted">
               <div className="font-medium">Feature</div>
@@ -316,7 +316,7 @@ export function PricingSections() {
                 key={row.feature}
                 type="button"
                 onClick={() => setActiveRow(row)}
-                className="group relative grid w-full grid-cols-[1.5fr_1fr_1fr_1fr] items-center rounded-2xl border border-border bg-surface px-6 py-4 text-left text-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:border-[#007cf7]/75 hover:bg-surface-subtle hover:shadow-[0_14px_34px_rgba(0,124,247,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007cf7]"
+                className="group relative grid w-full grid-cols-[1.5fr_1fr_1fr_1fr] items-center rounded-2xl border border-border bg-surface px-6 py-4 text-left text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#007cf7]/75 hover:bg-surface-subtle hover:shadow-[0_12px_28px_rgba(0,124,247,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007cf7]"
               >
                 <div className="flex items-center gap-3 pr-4 font-medium text-foreground">
                   <span>{row.feature}</span>

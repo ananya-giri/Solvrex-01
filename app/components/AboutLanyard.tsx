@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useTheme } from "./ThemeProvider";
 
 const Lanyard = dynamic(() => import("./Lanyard"), {
   ssr: false,
@@ -9,6 +10,8 @@ const Lanyard = dynamic(() => import("./Lanyard"), {
 });
 
 export function AboutLanyard() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -36,10 +39,10 @@ export function AboutLanyard() {
 
   return (
     <Lanyard
-      frontImage="/lanyard-front.svg"
-      backImage="/lanyard-back.svg"
-      cardColor="#07090e"
-      strapColor="#0b0f19"
+      frontImage={isLight ? "/lanyard-front-light.svg" : "/lanyard-front.svg"}
+      backImage={isLight ? "/lanyard-back-light.svg" : "/lanyard-back.svg"}
+      cardColor={isLight ? "#f4f7fc" : "#07090e"}
+      strapColor={isLight ? "#dbe3ef" : "#0b0f19"}
       finish="matte"
       metal="silver"
       orientation="portrait"
@@ -48,7 +51,8 @@ export function AboutLanyard() {
       strapLength={0.34}
       strapWidth={0.58}
       cornerRadius={0.3}
-      breeze={0.45}
+      breeze={0}
+      damping={0.65}
       interactive={true}
       intro={true}
     />

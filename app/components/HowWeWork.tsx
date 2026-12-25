@@ -2,6 +2,7 @@
 
 import SpotlightCard from "./SpotlightCard";
 import AnimatedContent from "./AnimatedContent";
+import { ProcessShapeWaves } from "./ProcessShapeWaves";
 import { useTheme } from "./ThemeProvider";
 
 const processSteps = [
@@ -48,7 +49,7 @@ const processSteps = [
     title: "Deliver",
     description:
       "We do the work alongside you and stay accountable to outcomes.",
-    hasNode: false,
+    hasNode: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -87,6 +88,7 @@ export function HowWeWork() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <ProcessShapeWaves />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-text">

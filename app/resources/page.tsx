@@ -1,7 +1,8 @@
- import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "../components/PageHero";
 import { ResourceBounceCard } from "../components/ResourceBounceCard";
+import { ResourcesSidebarNav } from "../components/ResourcesSidebarNav";
 import { resources } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -98,47 +99,57 @@ export default function ResourcesPage() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {cards.map((item) => (
-            <ResourceBounceCard key={item.slug}>
-              <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-[#080c14] p-7 text-white shadow-[0_18px_42px_rgba(0,0,0,0.45)] transition-colors hover:border-[#007cf7]/60 sm:p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8fa3bf]">
-                  {item.category} · {item.readTime}
-                </p>
+        <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:items-start lg:gap-10">
+          <ResourcesSidebarNav
+            items={cards.map((c) => ({ slug: c.slug, title: c.title }))}
+          />
 
-                <h2 className="mt-4 text-xl font-semibold tracking-tight text-white">
-                  {item.title}
-                </h2>
-
-                <p className="mt-3 text-sm leading-relaxed text-[#9fb0c7]">
-                  {item.description}
-                </p>
-
-                <div className="mt-6 flex-1 border-t border-white/10 pt-5">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#38bdf8]">
-                    WHAT YOU&apos;LL LEARN
-                  </p>
-                  <ul className="mt-3.5 space-y-2.5 text-sm text-[#cbd5e1]">
-                    {item.learnings.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <span className="mt-0.5 font-bold text-[#007cf7]">
-                          ✓
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href={item.href}
-                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-[#007cf7]/60 bg-[#007cf7]/10 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#007cf7] hover:bg-[#007cf7]"
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            {cards.map((item) => (
+              <ResourceBounceCard key={item.slug}>
+                <article
+                  id={item.slug}
+                  data-crosshair-target
+                  className="flex h-full scroll-mt-28 flex-col rounded-3xl border border-border bg-surface p-7 text-foreground shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-colors hover:border-[#007cf7]/60 sm:p-8"
                 >
-                  READ GUIDE <span aria-hidden="true">→</span>
-                </Link>
-              </article>
-            </ResourceBounceCard>
-          ))}
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    {item.category} · {item.readTime}
+                  </p>
+
+                  <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
+                    {item.title}
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-6 flex-1 border-t border-border pt-5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent-text">
+                      WHAT YOU&apos;LL LEARN
+                    </p>
+                    <ul className="mt-3.5 space-y-2.5 text-sm text-foreground/85">
+                      {item.learnings.map((point) => (
+                        <li key={point} className="flex items-start gap-2.5">
+                          <span className="mt-0.5 font-bold text-accent">
+                            ✓
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={item.href}
+                    className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-[#007cf7]/50 bg-[#007cf7]/10 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-text transition-colors hover:border-[#007cf7] hover:bg-[#007cf7] hover:text-white"
+                  >
+                    READ GUIDE <span aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </ResourceBounceCard>
+            ))}
+          </div>
         </div>
       </section>
     </>

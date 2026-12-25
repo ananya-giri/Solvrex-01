@@ -5,14 +5,16 @@ import {
   useCallback,
   useContext,
   useSyncExternalStore,
+  type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "dark" | "light";
 
 interface ThemeContextValue {
   theme: Theme;
-  toggleTheme: () => void;
+  toggleTheme: (event?: ReactMouseEvent<HTMLElement>) => void;
   setTheme: (next: Theme) => void;
 }
 
@@ -71,8 +73,61 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyTheme(next);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    applyTheme(getThemeSnapshot() === "dark" ? "light" : "dark");
+  const toggleTheme = useCallback((event?: ReactMouseEvent<HTMLElement>) => {
+    const next: Theme = getThemeSnapshot() === "dark" ? "light" : "dark";
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+      };
+    };
+
+    if (!doc.startViewTransition || prefersReduced) {
+      applyTheme(next);
+      return;
+    }
+
+    const triggerEl = event?.currentTarget;
+    const rect = triggerEl?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
+    const y = rect ? rect.top + rect.height / 2 : 36;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = doc.startViewTransition(() => {
+      document.documentElement.classList.add("theme-transitioning");
+      flushSync(() => {
+        applyTheme(next);
+      });
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 750,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            fill: "both",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {});
+
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("theme-transitioning");
+    });
   }, []);
 
   return (
