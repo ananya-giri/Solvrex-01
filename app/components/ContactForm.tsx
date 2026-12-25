@@ -1,113 +1,173 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import Stepper, { Step } from "./Stepper";
+import { useTheme } from "./ThemeProvider";
+
+const serviceOptions = [
+  "IT Consulting",
+  "Business Enablement",
+  "Career Services",
+];
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+  const [stepperKey, setStepperKey] = useState(0);
+  const [service, setService] = useState(serviceOptions[0]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 text-center">
-        <p className="text-lg font-semibold text-white">Thanks for reaching out.</p>
-        <p className="mt-2 text-sm text-zinc-400">
-          This is a placeholder confirmation. Wire this form to your email service or API when ready.
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-6 rounded-full border border-zinc-700 px-5 py-2 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
-        >
-          Send another message
-        </button>
-      </div>
-    );
+  function handleReset() {
+    setService(serviceOptions[0]);
+    setName("");
+    setEmail("");
+    setMessage("");
+    setStepperKey((k) => k + 1);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="name"
-            className="mb-1.5 block text-xs font-medium text-zinc-300"
+    <Stepper
+      key={stepperKey}
+      initialStep={1}
+      theme={theme}
+      accentColor="#007cf7"
+      width="100%"
+      radius={20}
+      frame={true}
+      linear={true}
+      backButtonText="Back"
+      nextButtonText="Continue"
+      completeButtonText="Send Inquiry"
+      completedContent={
+        <div className="py-6 text-center">
+          <p className="text-lg font-semibold text-foreground">
+            Thanks for reaching out{name.trim() ? `, ${name.trim()}` : ""}.
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            This is a placeholder confirmation for{" "}
+            <span className="text-foreground">{service}</span>. Wire this form to
+            your email service or API when ready.
+          </p>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="mt-6 rounded-full border border-border-strong bg-surface-subtle px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
-            Name
+            Send another message
+          </button>
+        </div>
+      }
+    >
+      <Step title="Service">
+        <div className="space-y-3 py-2">
+          <p className="text-sm font-medium text-foreground">
+            What can we help you with?
+          </p>
+          <div className="grid gap-2.5">
+            {serviceOptions.map((option) => {
+              const selected = service === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setService(option)}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
+                    selected
+                      ? "border-[#007cf7] bg-[#007cf7]/12 text-foreground"
+                      : isLight
+                        ? "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50"
+                        : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <span>{option}</span>
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full border ${
+                      selected
+                        ? "border-[#007cf7] bg-[#007cf7]"
+                        : isLight
+                          ? "border-zinc-400"
+                          : "border-zinc-500"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </Step>
+
+      <Step title="Details">
+        <div className="grid gap-4 py-2 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="stepper-name"
+              className="mb-1.5 block text-xs font-medium text-muted"
+            >
+              Name
+            </label>
+            <input
+              id="stepper-name"
+              name="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="[Your name]"
+              className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
+                isLight
+                  ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
+                  : "border-white/15 bg-black/30 text-white placeholder-zinc-500"
+              }`}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="stepper-email"
+              className="mb-1.5 block text-xs font-medium text-muted"
+            >
+              Work Email
+            </label>
+            <input
+              id="stepper-email"
+              name="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="[you@company.com]"
+              className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
+                isLight
+                  ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
+                  : "border-white/15 bg-black/30 text-white placeholder-zinc-500"
+              }`}
+            />
+          </div>
+        </div>
+      </Step>
+
+      <Step title="Message">
+        <div className="py-2">
+          <label
+            htmlFor="stepper-message"
+            className="mb-1.5 block text-xs font-medium text-muted"
+          >
+            Project / Inquiry Details
           </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            placeholder="Alex Rivera"
-            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-accent"
+          <textarea
+            id="stepper-message"
+            name="message"
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="[Tell us about what you need]"
+            className={`w-full resize-none rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
+              isLight
+                ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
+                : "border-white/15 bg-black/30 text-white placeholder-zinc-500"
+            }`}
           />
         </div>
-        <div>
-          <label
-            htmlFor="email"
-            className="mb-1.5 block text-xs font-medium text-zinc-300"
-          >
-            Work Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            placeholder="alex@company.com"
-            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-accent"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label
-          htmlFor="service"
-          className="mb-1.5 block text-xs font-medium text-zinc-300"
-        >
-          What do you need help with?
-        </label>
-        <select
-          id="service"
-          name="service"
-          defaultValue="Web Design & Development"
-          className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-accent"
-        >
-          <option>Web Design &amp; Development</option>
-          <option>Brand Identity &amp; Strategy</option>
-          <option>Product Design &amp; Engineering</option>
-          <option>Growth &amp; Optimization</option>
-        </select>
-      </div>
-
-      <div>
-        <label
-          htmlFor="message"
-          className="mb-1.5 block text-xs font-medium text-zinc-300"
-        >
-          Project Details
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={4}
-          required
-          placeholder="Tell us about your timeline, goals, and what you're building."
-          className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-accent"
-        />
-      </div>
-
-      <button
-        type="submit"
-        className="w-full rounded-full bg-white px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-zinc-200 sm:w-auto"
-      >
-        Send Inquiry
-      </button>
-    </form>
+      </Step>
+    </Stepper>
   );
 }

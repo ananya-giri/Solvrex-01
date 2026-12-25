@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" fill="none">
+  <defs>
+    <radialGradient id="backGlow" cx="15%" cy="85%" r="75%">
+      <stop offset="0%" stop-color="#007cf7" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#07090e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="backBg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c101a" />
+      <stop offset="100%" stop-color="#05070c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="900" fill="url(#backBg)" />
+  <rect width="640" height="900" fill="url(#backGlow)" />
+  <rect x="28" y="28" width="584" height="844" rx="28" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+
+  <text x="56" y="148" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="18" font-weight="600" letter-spacing="3">WHAT WE DO</text>
+  <text x="56" y="218" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">Three ways we</text>
+  <text x="56" y="266" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="600" letter-spacing="-1">help move forward.</text>
+
+  <g transform="translate(56, 355)">
+    <rect width="528" height="94" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" />
+    <circle cx="34" cy="47" r="6" fill="#007cf7" />
+    <text x="58" y="55" fill="#f4f4f5" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="500">Technology Consulting</text>
+  </g>
+
+  <g transform="translate(56, 470)">
+    <rect width="528" height="94" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" />
+    <circle cx="34" cy="47" r="6" fill="#007cf7" />
+    <text x="58" y="55" fill="#f4f4f5" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="500">Business Enablement</text>
+  </g>
+
+  <g transform="translate(56, 585)">
+    <rect width="528" height="94" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" />
+    <circle cx="34" cy="47" r="6" fill="#007cf7" />
+    <text x="58" y="55" fill="#f4f4f5" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="500">Career Services</text>
+  </g>
+
+  <line x1="56" y1="765" x2="584" y2="765" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <text x="56" y="814" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="20">official@solvrex.in</text>
+  <text x="584" y="814" text-anchor="end" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="18">solvrex.in</text>
+</svg>

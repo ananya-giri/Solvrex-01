@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="80%" cy="12%" r="75%">
+      <stop offset="0%" stop-color="#007cf7" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#007cf7" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#07090e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101d" />
+      <stop offset="55%" stop-color="#07090e" />
+      <stop offset="100%" stop-color="#040508" />
+    </linearGradient>
+    <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141b2b" />
+      <stop offset="100%" stop-color="#0c101a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="900" fill="url(#bg)" />
+  <rect width="640" height="900" fill="url(#glow)" />
+  <rect x="28" y="28" width="584" height="844" rx="28" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+  <!-- Top header -->
+  <text x="56" y="138" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="2">SOLVREX</text>
+  <rect x="462" y="110" width="122" height="38" rx="19" fill="rgba(0,124,247,0.16)" stroke="rgba(0,124,247,0.4)" />
+  <text x="523" y="135" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="15" font-weight="600" letter-spacing="1.5">FOUNDER</text>
+
+  <!-- Founder photo placeholder frame -->
+  <rect x="56" y="182" width="528" height="440" rx="22" fill="url(#avatarBg)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+  <!-- Minimal silhouette placeholder -->
+  <circle cx="320" cy="348" r="70" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+  <path d="M196 546 C196 472 252 442 320 442 C388 442 444 472 444 546" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-linecap="round" />
+  <text x="320" y="592" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="18">[Founder Photo]</text>
+
+  <!-- Name & Role -->
+  <text x="56" y="694" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="600" letter-spacing="-1">[Founder Name]</text>
+  <text x="56" y="734" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400">Founder · Solvrex</text>
+
+  <!-- Bottom bar -->
+  <line x1="56" y1="780" x2="584" y2="780" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <text x="56" y="826" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="20">solvrex.in</text>
+  <text x="584" y="826" text-anchor="end" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="18">FLIP ↻</text>
+</svg>
