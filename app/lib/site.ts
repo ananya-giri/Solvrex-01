@@ -1,4 +1,4 @@
-export const menuItems = [
+ export const menuItems = [
   {
     label: "Home",
     ariaLabel: "Go to home",
@@ -338,40 +338,52 @@ export const pricingPlans = [
 
 export const resources = [
   {
-    category: "[Category]",
-    title: "[Resource Title 1]",
-    description: "[Add short summary for resource 1.]",
-    meta: "[Date / Read time]",
+    slug: "resume-tailoring",
+    category: "RESUME",
+    title: "Resume tailoring framework",
+    description:
+      "A practical framework for adapting your resume to specific job descriptions without rewriting it from scratch every time.",
+    meta: "6 MIN READ",
   },
   {
-    category: "[Category]",
-    title: "[Resource Title 2]",
-    description: "[Add short summary for resource 2.]",
-    meta: "[Date / Read time]",
+    slug: "linkedin-visibility",
+    category: "LINKEDIN",
+    title: "Recruiter-ready LinkedIn profile",
+    description:
+      "Learn how recruiters discover candidates and how to improve profile visibility, credibility, and response rates.",
+    meta: "6 MIN READ",
   },
   {
-    category: "[Category]",
-    title: "[Resource Title 3]",
-    description: "[Add short summary for resource 3.]",
-    meta: "[Date / Read time]",
+    slug: "networking-referrals",
+    category: "NETWORKING",
+    title: "Networking & referral outreach",
+    description:
+      "Practical approaches for networking and requesting referrals professionally.",
+    meta: "5 MIN READ",
   },
   {
-    category: "[Category]",
-    title: "[Resource Title 4]",
-    description: "[Add short summary for resource 4.]",
-    meta: "[Date / Read time]",
+    slug: "structured-job-search",
+    category: "JOB SEARCH",
+    title: "Running your search like a system",
+    description:
+      "Treat your job search like a structured project instead of a random activity.",
+    meta: "6 MIN READ",
   },
   {
-    category: "[Category]",
-    title: "[Resource Title 5]",
-    description: "[Add short summary for resource 5.]",
-    meta: "[Date / Read time]",
+    slug: "interview-checklist",
+    category: "INTERVIEWS",
+    title: "End-to-end interview checklist",
+    description:
+      "A structured checklist covering preparation before, during, and after interviews.",
+    meta: "7 MIN READ",
   },
   {
-    category: "[Category]",
-    title: "[Resource Title 6]",
-    description: "[Add short summary for resource 6.]",
-    meta: "[Date / Read time]",
+    slug: "offer-negotiation",
+    category: "OFFERS",
+    title: "Evaluating & negotiating offers",
+    description:
+      "A calm checklist for comparing compensation packages, start timelines, and counter-offers without burning bridges.",
+    meta: "5 MIN READ",
   },
 ];
 
