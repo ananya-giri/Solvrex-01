@@ -106,21 +106,24 @@ export const navPreviews: Record<string, NavPreviewConfig> = {
     subtext: "Scoped clearly around what you need, with transparent terms.",
     items: [
       {
-        title: "[Plan 1]",
-        meta: "[Price]",
-        description: "[Add short plan description]",
+        title: "Silver",
+        meta: "From $249",
+        description:
+          "Managed applications and a tailored resume to get moving.",
         href: "/pricing",
       },
       {
-        title: "[Plan 2]",
-        meta: "[Price]",
-        description: "[Add short plan description]",
+        title: "Gold",
+        meta: "From $349",
+        description:
+          "Higher volume, plus profile and interview prep.",
         href: "/pricing",
       },
       {
-        title: "[Plan 3]",
-        meta: "[Price]",
-        description: "[Add short plan description]",
+        title: "Platinum",
+        meta: "From $449",
+        description:
+          "Our most hands-on tier, with coaching and priority support.",
         href: "/pricing",
       },
     ],
@@ -129,6 +132,7 @@ export const navPreviews: Record<string, NavPreviewConfig> = {
     ctaLabel: "View pricing",
     ctaHref: "/pricing",
   },
+ 
  "/resources": {
     heading: "Resources",
     subtext: "Guides and practical reading across technology, business and careers.",
