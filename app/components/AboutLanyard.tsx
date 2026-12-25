@@ -24,7 +24,7 @@ export function AboutLanyard() {
       backImage="/lanyard-back.svg"
       cardColor="#07090e"
       strapColor="#0b0f19"
-      finish="glossy"
+      finish="matte"
       metal="silver"
       orientation="portrait"
       anchor="center"

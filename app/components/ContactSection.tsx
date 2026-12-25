@@ -11,9 +11,9 @@ export function ContactSection({
       data-header-dark
       className={`border-t border-border bg-background ${className}`}
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <div className="grid gap-6 rounded-2xl border border-border bg-surface p-5 text-foreground sm:gap-8 sm:rounded-3xl sm:p-10 lg:grid-cols-5 lg:items-center lg:gap-10 lg:p-11">
-          <div className="lg:col-span-2">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid min-w-0 gap-6 overflow-hidden rounded-2xl border border-border bg-surface p-5 text-foreground sm:gap-8 sm:rounded-3xl sm:p-10 lg:grid-cols-5 lg:items-center lg:gap-10 lg:p-11">
+          <div className="min-w-0 lg:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
               Contact
             </p>
@@ -39,7 +39,7 @@ export function ContactSection({
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 w-full lg:col-span-3">
             <ContactForm />
           </div>
         </div>

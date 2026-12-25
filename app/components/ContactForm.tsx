@@ -5,7 +5,7 @@ import Stepper, { Step } from "./Stepper";
 import { useTheme } from "./ThemeProvider";
 
 const serviceOptions = [
-  "IT Consulting",
+  "Technology Consulting",
   "Business Enablement",
   "Career Services",
 ];
