@@ -129,28 +129,34 @@ export const navPreviews: Record<string, NavPreviewConfig> = {
     ctaLabel: "View pricing",
     ctaHref: "/pricing",
   },
-  "/resources": {
+ "/resources": {
     heading: "Resources",
     subtext: "Guides and practical reading across technology, business and careers.",
     items: [
       {
-        title: "[Guide 1]",
-        description: "[Add short guide description]",
-        href: "/resources",
+        title: "Resume tailoring framework",
+        description:
+          "A practical framework for adapting your resume to specific job descriptions without rewriting it from scratch every time.",
+        href: "/resources#resume-tailoring",
+        meta: "6 MIN READ",
       },
       {
-        title: "[Guide 2]",
-        description: "[Add short guide description]",
-        href: "/resources",
+        title: "Recruiter-ready LinkedIn profile",
+        description:
+          "Learn how recruiters discover candidates and how to improve profile visibility, credibility, and response rates.",
+        href: "/resources#linkedin-visibility",
+        meta: "6 MIN READ",
       },
       {
-        title: "[Guide 3]",
-        description: "[Add short guide description]",
-        href: "/resources",
+        title: "Networking & referral outreach",
+        description:
+          "Practical approaches for networking and requesting referrals professionally.",
+        href: "/resources#networking-referrals",
+        meta: "5 MIN READ",
       },
     ],
     highlightLabel: "Latest",
-    highlightTitle: "Useful frameworks and practical checklists coming soon",
+    highlightTitle: "Resume tailoring framework",
     ctaLabel: "Browse all resources",
     ctaHref: "/resources",
   },
