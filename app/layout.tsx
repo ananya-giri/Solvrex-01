@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Solvrex — Digital Design & Engineering Agency",
+  title: "Solvrex — IT Consulting, Business Enablement & Career Services",
   description:
-    "We design, build, and launch websites, products, and brand systems for ambitious teams.",
+    "Make good work easier to run. Technology, digital foundations, and hands-on business support from a senior, independent team in India.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

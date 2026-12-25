@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solvrex Website Revamp
+
+Dark-theme homepage revamp for [Solvrex](https://www.solvrex.in), built with
+Next.js (App Router), React and Tailwind CSS.
+
+## What's on the homepage
+
+- **Hero** — FluxLines animated background with the Solvrex headline
+  "Make good work easier to run."
+- **Navbar** — the existing Solvrex items (Services, Pricing, Resources,
+  Careers, About, Contact) with their dropdowns, plus a new **FAQ** item.
+  On mobile/tablet the hamburger menu is the React Bits **StaggeredMenu**
+  (`app/components/StaggeredMenu.jsx`).
+- **Three pillars** — IT Consulting, Business Enablement and Career Services
+  cards, each linking to its service page on solvrex.in.
+- **Approach & process** — senior-led delivery, independent advice, and the
+  Discovery → Plan → Deliver process.
+- **FAQ** — `app/components/Faq.tsx`, linked from the navbar (`#faq`).
+- **Contact** — a 3-step enquiry form built on the React Bits **Stepper**
+  (`app/components/Stepper.jsx`): Service → Details → Your details, with
+  per-step validation. On completion it opens the visitor's email app with
+  the enquiry pre-filled to official@solvrex.in. To collect enquiries
+  server-side instead, wire `handleCompleted` in
+  `app/components/ContactForm.tsx` to your email service or API route.
+
+Existing pages (Services, Pricing, Resources, Careers, About) currently link
+to the live solvrex.in site. When this revamp is deployed on the solvrex.in
+domain, change the `SITE` constant in `app/page.tsx` and
+`app/components/Navbar.tsx` to `""` so those links become relative paths.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
