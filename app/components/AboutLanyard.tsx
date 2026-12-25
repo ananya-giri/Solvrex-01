@@ -12,8 +12,24 @@ export function AboutLanyard() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(id);
+    let rafId = 0;
+    let idleId = 0;
+    const enable = () => setReady(true);
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(enable, { timeout: 180 });
+    } else {
+      rafId = requestAnimationFrame(() => {
+        rafId = requestAnimationFrame(enable);
+      });
+    }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (idleId && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, []);
 
   if (!ready) return null;

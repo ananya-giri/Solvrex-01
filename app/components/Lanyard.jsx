@@ -14,16 +14,16 @@ const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 960;
+const MAX_STEP = 1 / 240;
 const ITERATIONS = 2;
-const SAMPLES = 72;
+const SAMPLES = 36;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1024;
+const FACE_WIDTH = 768;
 
 const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
@@ -248,11 +248,11 @@ const buildCardGeometry = layout => {
     bevelEnabled: true,
     bevelThickness: BEVEL,
     bevelSize: BEVEL,
-    bevelSegments: 5,
-    curveSegments: 24
+    bevelSegments: 2,
+    curveSegments: 16
   });
   body.translate(0, 0, -THICKNESS / 2);
-  const face = new THREE.ShapeGeometry(outline, 24);
+  const face = new THREE.ShapeGeometry(outline, 16);
   const position = face.getAttribute('position');
   const uv = face.getAttribute('uv');
   for (let i = 0; i < position.count; i++) {
@@ -271,8 +271,8 @@ const buildClampGeometry = width => {
     bevelEnabled: true,
     bevelThickness: 0.014,
     bevelSize: 0.014,
-    bevelSegments: 6,
-    curveSegments: 10
+    bevelSegments: 2,
+    curveSegments: 6
   });
   geometry.translate(0, 0, -0.01);
   return geometry;
@@ -313,16 +313,13 @@ const buildEnvironment = renderer => {
     mesh.rotateZ(rotation);
     scene.add(mesh);
   };
-  panel(2.6, [0, 4.5, 8], [9, 4]);
-  panel(6, [-5.5, 0.5, 7], [0.9, 14]);
-  panel(4, [5, -0.5, 8], [0.6, 14]);
-  panel(3.5, [0, -1, 9], [24, 0.35], Math.PI / 3);
-  panel(2.5, [1, 2.5, 9], [24, 0.2], Math.PI / 3);
-  panel(1.4, [0, 6, -6], [12, 4]);
-  panel(0.5, [0, -7, 1], [16, 6]);
-  panel(0.9, [8, 0, -2], [4, 10]);
+  panel(2.8, [0, 4.5, 8], [10, 4]);
+  panel(5.5, [-5.5, 0.5, 7], [1.1, 14]);
+  panel(3.8, [5, -0.5, 8], [0.8, 14]);
+  panel(1.6, [0, 6, -6], [12, 4]);
+  panel(0.7, [0, -7, 1], [16, 6]);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = pmrem.fromScene(scene, 0.035);
+  const target = pmrem.fromScene(scene, 0.04);
   pmrem.dispose();
   geometry.dispose();
   materials.forEach(material => material.dispose());
@@ -336,77 +333,86 @@ const makeCanvasTexture = (canvas, anisotropy) => {
   return texture;
 };
 
+let cachedGrainCanvas = null;
 const buildGrainTexture = () => {
-  const size = 128;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return new THREE.CanvasTexture(canvas);
-  const random = seeded(7);
-  const field = Float32Array.from({ length: size * size }, () => random());
-  const height = (x, y) => {
-    let sum = 0;
-    for (let j = -1; j <= 1; j++) {
-      for (let i = -1; i <= 1; i++) sum += field[((y + j + size) % size) * size + ((x + i + size) % size)];
+  if (!cachedGrainCanvas) {
+    const size = 96;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const random = seeded(7);
+      const field = Float32Array.from({ length: size * size }, () => random());
+      const height = (x, y) => {
+        let sum = 0;
+        for (let j = -1; j <= 1; j++) {
+          for (let i = -1; i <= 1; i++) sum += field[((y + j + size) % size) * size + ((x + i + size) % size)];
+        }
+        return (sum / 9) * 1.6;
+      };
+      const image = ctx.createImageData(size, size);
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const nx = height((x - 1 + size) % size, y) - height((x + 1) % size, y);
+          const ny = height(x, (y - 1 + size) % size) - height(x, (y + 1) % size);
+          const length = Math.hypot(nx, ny, 1);
+          const i = (y * size + x) * 4;
+          image.data[i] = ((nx / length) * 0.5 + 0.5) * 255;
+          image.data[i + 1] = ((ny / length) * 0.5 + 0.5) * 255;
+          image.data[i + 2] = ((1 / length) * 0.5 + 0.5) * 255;
+          image.data[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(image, 0, 0);
     }
-    return (sum / 9) * 1.6;
-  };
-  const image = ctx.createImageData(size, size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const nx = height((x - 1 + size) % size, y) - height((x + 1) % size, y);
-      const ny = height(x, (y - 1 + size) % size) - height(x, (y + 1) % size);
-      const length = Math.hypot(nx, ny, 1);
-      const i = (y * size + x) * 4;
-      image.data[i] = ((nx / length) * 0.5 + 0.5) * 255;
-      image.data[i + 1] = ((ny / length) * 0.5 + 0.5) * 255;
-      image.data[i + 2] = ((1 / length) * 0.5 + 0.5) * 255;
-      image.data[i + 3] = 255;
-    }
+    cachedGrainCanvas = canvas;
   }
-  ctx.putImageData(image, 0, 0);
-  const texture = new THREE.CanvasTexture(canvas);
+  const texture = new THREE.CanvasTexture(cachedGrainCanvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
   texture.repeat.set(5, 7);
   return texture;
 };
 
+let cachedWeaveData = null;
 const buildWeaveTexture = () => {
-  const size = 128;
-  const threads = 8;
-  const random = seeded(19);
-  const fiber = Float32Array.from({ length: size * size }, () => random());
-  const profile = f => Math.sqrt(Math.max(0, 1 - 4 * f * f));
-  const height = (x, y) => {
-    const px = ((x % size) + size) % size;
-    const py = ((y % size) + size) % size;
-    const u = (px / size) * threads;
-    const v = (py / size) * threads;
-    const cu = Math.floor(u);
-    const cv = Math.floor(v);
-    const fu = u - cu - 0.5;
-    const fv = v - cv - 0.5;
-    const lift = (cu + cv) % 2 === 0;
-    const warp = profile(fu) * (0.55 + 0.45 * Math.cos(fv * Math.PI * (lift ? 1 : 0.6)));
-    const weft = profile(fv) * (0.55 + 0.45 * Math.cos(fu * Math.PI * (lift ? 0.6 : 1)));
-    return (lift ? Math.max(warp, weft * 0.7) : Math.max(weft, warp * 0.7)) + fiber[py * size + px] * 0.08;
-  };
-  const data = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const nx = (height(x - 1, y) - height(x + 1, y)) * 1.6;
-      const ny = (height(x, y - 1) - height(x, y + 1)) * 1.6;
-      const length = Math.hypot(nx, ny, 1);
-      const i = (y * size + x) * 4;
-      data[i] = ((nx / length) * 0.5 + 0.5) * 255;
-      data[i + 1] = ((ny / length) * 0.5 + 0.5) * 255;
-      data[i + 2] = ((1 / length) * 0.5 + 0.5) * 255;
-      data[i + 3] = 255;
+  const size = 96;
+  if (!cachedWeaveData) {
+    const threads = 6;
+    const random = seeded(19);
+    const fiber = Float32Array.from({ length: size * size }, () => random());
+    const profile = f => Math.sqrt(Math.max(0, 1 - 4 * f * f));
+    const height = (x, y) => {
+      const px = ((x % size) + size) % size;
+      const py = ((y % size) + size) % size;
+      const u = (px / size) * threads;
+      const v = (py / size) * threads;
+      const cu = Math.floor(u);
+      const cv = Math.floor(v);
+      const fu = u - cu - 0.5;
+      const fv = v - cv - 0.5;
+      const lift = (cu + cv) % 2 === 0;
+      const warp = profile(fu) * (0.55 + 0.45 * Math.cos(fv * Math.PI * (lift ? 1 : 0.6)));
+      const weft = profile(fv) * (0.55 + 0.45 * Math.cos(fu * Math.PI * (lift ? 0.6 : 1)));
+      return (lift ? Math.max(warp, weft * 0.7) : Math.max(weft, warp * 0.7)) + fiber[py * size + px] * 0.08;
+    };
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const nx = (height(x - 1, y) - height(x + 1, y)) * 1.6;
+        const ny = (height(x, y - 1) - height(x, y + 1)) * 1.6;
+        const length = Math.hypot(nx, ny, 1);
+        const i = (y * size + x) * 4;
+        data[i] = ((nx / length) * 0.5 + 0.5) * 255;
+        data[i + 1] = ((ny / length) * 0.5 + 0.5) * 255;
+        data[i + 2] = ((1 / length) * 0.5 + 0.5) * 255;
+        data[i + 3] = 255;
+      }
     }
+    cachedWeaveData = data;
   }
-  const texture = new THREE.DataTexture(data, size, size);
+  const texture = new THREE.DataTexture(cachedWeaveData, size, size);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
   texture.magFilter = THREE.LinearFilter;
@@ -802,7 +808,7 @@ const Lanyard = ({
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
-    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
     const environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
@@ -852,8 +858,11 @@ const Lanyard = ({
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
-    frontMaterial.onBeforeCompile = injectFoil;
-    backMaterial.onBeforeCompile = injectFoil;
+    const useFoilShader = settingsRef.current.finish === 'holographic';
+    if (useFoilShader) {
+      frontMaterial.onBeforeCompile = injectFoil;
+      backMaterial.onBeforeCompile = injectFoil;
+    }
     const edgeMaterial = new THREE.MeshPhysicalMaterial();
     const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
     const bandMaterial = new THREE.MeshPhysicalMaterial({
@@ -871,7 +880,7 @@ const Lanyard = ({
     const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
     const frontMesh = new THREE.Mesh(undefined, frontMaterial);
     const backMesh = new THREE.Mesh(undefined, backMaterial);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 12, 36), metalMaterial);
     ring.rotation.y = Math.PI / 2 - 0.7;
     cardGroup.add(bodyMesh, frontMesh, backMesh, ring);
     scene.add(cardGroup);
@@ -884,7 +893,7 @@ const Lanyard = ({
     const clampGroup = new THREE.Group();
     const clampMesh = new THREE.Mesh(buildClampGeometry(STRAP_WIDTH), metalMaterial);
     clampMesh.position.y = EYELET_RADIUS + CLAMP_BODY / 2 - 0.004;
-    const eyelet = new THREE.Mesh(new THREE.TorusGeometry(EYELET_RADIUS, 0.0105, 14, 40), metalMaterial);
+    const eyelet = new THREE.Mesh(new THREE.TorusGeometry(EYELET_RADIUS, 0.0105, 10, 24), metalMaterial);
     clampGroup.add(clampMesh, eyelet);
     scene.add(clampGroup);
 
@@ -1155,9 +1164,11 @@ const Lanyard = ({
       };
     };
 
+    const isMenuOpen = () => document.documentElement.dataset.menuOpen === 'true';
+
     const tick = now => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || isMenuOpen()) return;
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
@@ -1174,7 +1185,7 @@ const Lanyard = ({
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || isMenuOpen()) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -1276,7 +1287,6 @@ const Lanyard = ({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(view.width, view.height, false);
       apply();
-      render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1289,7 +1299,11 @@ const Lanyard = ({
     const onVisibility = () => {
       if (!document.hidden) start();
     };
+    const onMenuToggle = () => {
+      if (!isMenuOpen()) start();
+    };
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('solvrex:menu-toggle', onMenuToggle);
 
     applyRef.current = apply;
     resize();
@@ -1301,6 +1315,7 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('solvrex:menu-toggle', onMenuToggle);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
