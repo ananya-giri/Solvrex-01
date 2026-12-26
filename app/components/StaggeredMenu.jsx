@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 import GooeyNav from './GooeyNav';
 import { useTheme } from './ThemeProvider';
 import { navPreviews } from '../lib/site';
+import { preloadAboutLanyard } from './AboutLanyard';
 import './StaggeredMenu.css';
 
 function SolvrexMark() {
@@ -726,6 +727,9 @@ export const StaggeredMenu = ({
                       prefetch={true}
                       aria-label={it.ariaLabel}
                       data-index={idx + 1}
+                      onMouseEnter={it.link === '/about' ? preloadAboutLanyard : undefined}
+                      onFocus={it.link === '/about' ? preloadAboutLanyard : undefined}
+                      onTouchStart={it.link === '/about' ? preloadAboutLanyard : undefined}
                       onClick={closeMenu}
                     >
                       <span className="sm-panel-itemLabel">{it.label}</span>

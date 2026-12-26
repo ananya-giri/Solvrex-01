@@ -729,6 +729,7 @@ const stepSimulation = (sim, dt, physics, time) => {
  *   breeze?: number;
  *   interactive?: boolean;
  *   intro?: boolean;
+ *   onReady?: () => void;
  *   className?: string;
  *   style?: React.CSSProperties;
  * }} props
@@ -754,6 +755,7 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onReady = undefined,
   className = '',
   style = undefined
 }) => {
@@ -781,10 +783,12 @@ const Lanyard = ({
     intro
   };
   const settingsRef = useRef(nextSettings);
+  const onReadyRef = useRef(onReady);
   const applyRef = useRef(null);
 
   useEffect(() => {
     settingsRef.current = nextSettings;
+    onReadyRef.current = onReady;
     applyRef.current?.();
   });
 
@@ -912,6 +916,7 @@ const Lanyard = ({
     let time = 0;
     let visible = true;
     let alive = true;
+    let readyFired = false;
     let placed = false;
     let hovering = false;
     let press = null;
@@ -1190,6 +1195,10 @@ const Lanyard = ({
         for (let i = 1; i < JOINTS; i++) sim.velocities[i].set(0, 0, 0);
       }
       render();
+      if (!readyFired) {
+        readyFired = true;
+        onReadyRef.current?.();
+      }
       if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
@@ -1295,7 +1304,8 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      const maxDpr = view.width * view.height > 1400000 ? 1.25 : 1.5;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(view.width, view.height, false);
       apply();
     };

@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { preloadAboutLanyard } from './AboutLanyard';
 
 import './GooeyNav.css';
 
@@ -789,9 +790,13 @@ const GooeyNav = ({
           </li>
         );
       }
+      const warmAbout = item.href === '/about' ? preloadAboutLanyard : undefined;
       const shared = {
         className: 'gooey-nav__link',
         'aria-current': index === current ? 'page' : undefined,
+        onMouseEnter: warmAbout,
+        onFocus: warmAbout,
+        onTouchStart: warmAbout,
         onClick: event => {
           if (!item.href || item.href === '#') event.preventDefault();
           select(index);
