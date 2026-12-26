@@ -101,13 +101,49 @@ function Check() {
   );
 }
 
+/**
+ * @param {{ children?: React.ReactNode; title?: string; description?: string; icon?: React.ReactNode }} props
+ */
 export function Step({ children }) {
   return <div className="stepper__step">{children}</div>;
 }
 
+/**
+ * @param {{
+ *   children?: React.ReactNode;
+ *   step?: number;
+ *   initialStep?: number;
+ *   onStepChange?: (step: number) => void;
+ *   onFinalStepCompleted?: () => void;
+ *   indicator?: 'numbers' | 'dots' | 'bars';
+ *   orientation?: 'horizontal' | 'vertical';
+ *   transition?: 'slide' | 'fade' | 'none';
+ *   linear?: boolean;
+ *   disableStepIndicators?: boolean;
+ *   renderStepIndicator?: (props: { step: number; currentStep: number; onStepClick: (clicked: number) => void }) => React.ReactNode;
+ *   showFooter?: boolean;
+ *   backButtonText?: string;
+ *   nextButtonText?: string;
+ *   completeButtonText?: string;
+ *   backButtonProps?: Record<string, unknown>;
+ *   nextButtonProps?: Record<string, unknown>;
+ *   completedContent?: React.ReactNode;
+ *   theme?: 'dark' | 'light';
+ *   accentColor?: string;
+ *   frame?: boolean;
+ *   radius?: number;
+ *   width?: number | string;
+ *   className?: string;
+ *   stepCircleContainerClassName?: string;
+ *   stepContainerClassName?: string;
+ *   contentClassName?: string;
+ *   footerClassName?: string;
+ *   style?: React.CSSProperties;
+ * }} props
+ */
 export default function Stepper({
   children,
-  step,
+  step = undefined,
   initialStep = 1,
   onStepChange = () => {},
   onFinalStepCompleted = () => {},
@@ -116,16 +152,16 @@ export default function Stepper({
   transition = 'slide',
   linear = false,
   disableStepIndicators = false,
-  renderStepIndicator,
+  renderStepIndicator = undefined,
   showFooter = true,
   backButtonText = 'Back',
   nextButtonText = 'Continue',
   completeButtonText = 'Complete',
   backButtonProps = {},
   nextButtonProps = {},
-  completedContent,
+  completedContent = undefined,
   theme = 'dark',
-  accentColor,
+  accentColor = undefined,
   frame = true,
   radius = 24,
   width = 440,
@@ -134,7 +170,7 @@ export default function Stepper({
   stepContainerClassName = '',
   contentClassName = '',
   footerClassName = '',
-  style,
+  style = undefined,
   ...rest
 }) {
   const steps = Children.toArray(children).filter(isValidElement);

@@ -86,6 +86,17 @@
   transition: background-color 0.2s ease;
 }
 
+@media (max-width: 480px) {
+  .stepper__segment {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .stepper__title {
+    font-size: 12px;
+  }
+}
+
 .stepper__segment:disabled {
   cursor: default;
 }

@@ -1,33 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #090a0f;
-  --surface: #101218;
+:root,
+[data-theme="dark"] {
+  --background: #07090e;
+  --surface: #0c0f17;
+  --surface-subtle: rgba(255, 255, 255, 0.04);
   --foreground: #f4f4f5;
   --muted: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --accent: #007cf7;
-  --accent-hover: #2f97ff;
+  --accent-hover: #006ad6;
+  --accent-text: #3b82f6;
+  --footer-bg: #000000;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f8f9fc;
+  --surface: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.04);
+  --foreground: #0b0f19;
+  --muted: #52525b;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --accent: #007cf7;
+  --accent-hover: #006ad6;
+  --accent-text: #006ad6;
+  --footer-bg: #ffffff;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.theme-transitioning body,
+.theme-transitioning * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  will-change: clip-path;
 }
