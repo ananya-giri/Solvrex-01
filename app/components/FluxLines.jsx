@@ -333,7 +333,10 @@ const FluxLines = ({
 
     const frame = now => {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || document.documentElement.dataset.menuOpen === 'true') {
+        last = 0;
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;
@@ -367,7 +370,8 @@ const FluxLines = ({
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const maxRatio = width <= 768 ? 1 : 2;
+      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, maxRatio);
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       render();
@@ -385,6 +389,7 @@ const FluxLines = ({
     };
 
     const onPointerMove = event => {
+      if (event.target instanceof Element && event.target.closest('.staggered-menu-wrapper')) return;
       const wasInside = pointer.inside;
       locate(event);
       if (pointer.inside && !wasInside && magnet.active < 0.05) {
@@ -395,6 +400,7 @@ const FluxLines = ({
     };
 
     const onPointerDown = event => {
+      if (event.target instanceof Element && event.target.closest('.staggered-menu-wrapper')) return;
       onPointerMove(event);
       if (!pointer.inside || !settingsRef.current.clickSwirl || reduce) return;
       swirl.x = pointer.x;
@@ -416,6 +422,11 @@ const FluxLines = ({
       wake();
     };
 
+    const onMenuToggle = () => {
+      last = 0;
+      if (document.documentElement.dataset.menuOpen !== 'true') wake();
+    };
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
@@ -430,6 +441,7 @@ const FluxLines = ({
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
+    window.addEventListener('solvrex:menu-toggle', onMenuToggle);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
@@ -455,6 +467,7 @@ const FluxLines = ({
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('solvrex:menu-toggle', onMenuToggle);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteProgram(program.program);
