@@ -1,36 +1,84 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Stepper, { Step } from "./Stepper";
 import { useTheme } from "./ThemeProvider";
+
+const CONTACT_EMAIL = "official@solvrex.in";
 
 const serviceOptions = [
   "Technology Consulting",
   "Business Enablement",
   "Career Services",
+  "Not sure yet",
 ];
 
 export function ContactForm() {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const [stepperKey, setStepperKey] = useState(0);
+  const [step, setStep] = useState(1);
   const [service, setService] = useState(serviceOptions[0]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [completed, setCompleted] = useState(false);
 
   function handleReset() {
     setService(serviceOptions[0]);
     setName("");
     setEmail("");
     setMessage("");
+    setError("");
+    setCompleted(false);
+    setStep(1);
     setStepperKey((k) => k + 1);
   }
 
+  function validateStep(current: number) {
+    if (current === 2) {
+      if (!name.trim()) return "Please add your name.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return "Please add a valid email address.";
+      }
+    }
+    if (current === 3 && message.trim().length < 10) {
+      return "Please add a few details about what you need (at least 10 characters).";
+    }
+    return "";
+  }
+
+  function handleNextClick(event: MouseEvent<HTMLButtonElement>) {
+    const problem = validateStep(step);
+    if (problem) {
+      event.preventDefault();
+      setError(problem);
+      return;
+    }
+    setError("");
+  }
+
+  function handleCompleted() {
+    setCompleted(true);
+    const subject = encodeURIComponent(`Solvrex enquiry — ${service}`);
+    const body = encodeURIComponent(
+      [`Name: ${name}`, `Email: ${email}`, `Service: ${service}`, "", message].join("\n"),
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  }
+
   return (
+    <div className="min-w-0 w-full">
     <Stepper
       key={stepperKey}
-      initialStep={1}
+      step={completed ? 4 : step}
+      onStepChange={(next: number) => {
+        setStep(next);
+        setError("");
+      }}
+      onFinalStepCompleted={handleCompleted}
+      nextButtonProps={{ onClick: handleNextClick }}
       theme={theme}
       accentColor="#007cf7"
       width="100%"
@@ -46,9 +94,9 @@ export function ContactForm() {
             Thanks for reaching out{name.trim() ? `, ${name.trim()}` : ""}.
           </p>
           <p className="mt-2 text-sm text-muted">
-            This is a placeholder confirmation for{" "}
-            <span className="text-foreground">{service}</span>. Wire this form to
-            your email service or API when ready.
+            Your email app should open with your{" "}
+            <span className="text-foreground">{service}</span> enquiry filled in
+            — just press send and it will reach us at {CONTACT_EMAIL}.
           </p>
           <button
             type="button"
@@ -113,7 +161,7 @@ export function ContactForm() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="[Your name]"
+              placeholder="Your name"
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
                 isLight
                   ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
@@ -134,7 +182,7 @@ export function ContactForm() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="[you@company.com]"
+              placeholder="you@company.com"
               className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
                 isLight
                   ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
@@ -159,7 +207,7 @@ export function ContactForm() {
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="[Tell us about what you need]"
+            placeholder="What are you building, fixing or trying to achieve?"
             className={`w-full resize-none rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#007cf7] ${
               isLight
                 ? "border-zinc-300 bg-white text-zinc-950 placeholder-zinc-400"
@@ -169,5 +217,11 @@ export function ContactForm() {
         </div>
       </Step>
     </Stepper>
+    {error && (
+      <p role="alert" className="mt-3 text-sm text-red-500">
+        {error}
+      </p>
+    )}
+    </div>
   );
 }

@@ -5,6 +5,19 @@ import { FaqAccordion } from "./components/FaqAccordion";
 import { StarBorderButton } from "./components/StarBorderButton";
 import { capabilities, faqs } from "./lib/site";
 
+const capabilityIcons = [
+  <svg key="it" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-10 w-10" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" />
+  </svg>,
+  <svg key="business" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-10 w-10" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4 18l5-5 4 4 7-8M14 9h6v6" />
+  </svg>,
+  <svg key="career" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-10 w-10" aria-hidden="true">
+    <circle cx="12" cy="8" r="3.5" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 20c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5" />
+  </svg>,
+];
+
 export default function Home() {
   return (
     <>
@@ -21,6 +34,10 @@ export default function Home() {
         {/* Hero Content */}
         <div className="pointer-events-none relative z-10 mx-auto w-full max-w-6xl px-5 pb-12 pt-24 sm:px-6 sm:pb-0 sm:pt-0">
           <div className="max-w-xl sm:max-w-2xl">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface-subtle px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Business enablement · India
+            </p>
             <h1 className="text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[4rem] sm:leading-[1.04]">
               Let’s build the future together
             </h1>
@@ -73,14 +90,25 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3">
-            {capabilities.map((item) => (
+            {capabilities.map((item, index) => (
               <Link
                 key={item.title}
                 href={item.href}
                 className="group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-[#007cf7]/65 hover:shadow-[0_0_32px_rgba(0,124,247,0.14)]"
               >
-                {/* Empty visual slot — ready for images or media later */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-subtle lg:aspect-[16/9]" />
+                {/* Visual header — graphic treatment until card photos are ready */}
+                <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-border bg-[radial-gradient(ellipse_at_30%_20%,rgba(0,124,247,0.22),transparent_60%)] lg:aspect-[16/9]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(127,127,127,0.35)_1px,transparent_1px)] [background-size:18px_18px]"
+                  />
+                  <span className="absolute left-5 top-4 font-mono text-xs text-accent-text">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="relative text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-accent-text">
+                    {capabilityIcons[index]}
+                  </span>
+                </div>
 
                 <div className="flex flex-1 flex-col p-5 lg:p-6">
                   <div className="flex items-start justify-between gap-4">
@@ -94,6 +122,9 @@ export default function Home() {
                       ↗
                     </span>
                   </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </p>
                   <ul className="mt-3.5 space-y-2 text-sm leading-relaxed text-muted">
                     {item.bullets.map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
